@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="PIXELFORGE —— 一台复古 CRT 风格的 8-bit 像素画编辑器与程序化像素生物生成器。"
+    />
+    <meta name="theme-color" content="#070a09" />
+    <title>PIXELFORGE // 8-BIT PIXEL LAB</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 11 8'%3E%3Cpath fill='%23b8ff5a' d='M2 0h1v1H2zM8 0h1v1H8zM3 1h1v1H3zM7 1h1v1H7zM2 2h7v1H2zM1 3h9v1H1zM0 4h11v1H0zM0 5h2v1H0zM3 5h5v1H3zM9 5h2v1H9zM0 6h1v1H0zM2 6h1v1H2zM8 6h1v1H8zM10 6h1v1h-1zM0 7h1v1H0zM10 7h1v1h-1z'/%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Silkscreen:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page-grain" aria-hidden="true"></div>
+
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="./" aria-label="PIXELFORGE 首页">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 11 8" shape-rendering="crispEdges">
+              <path
+                d="M2 0h1v1H2zM8 0h1v1H8zM3 1h1v1H3zM7 1h1v1H7zM2 2h7v1H2zM1 3h9v1H1zM0 4h11v1H0zM0 5h2v1H0zM3 5h5v1H3zM9 5h2v1H9zM0 6h1v1H0zM2 6h1v1H2zM8 6h1v1H8zM10 6h1v1h-1zM0 7h1v1H0zM10 7h1v1h-1z"
+              />
+            </svg>
+          </span>
+          <span class="brand-copy">
+            <span class="brand-kicker">8-BIT CREATIVE SYSTEM</span>
+            <span class="brand-title">PIXEL<span>FORGE</span></span>
+          </span>
+        </a>
+
+        <div class="topbar-right">
+          <div class="system-state">
+            <span class="pixel-led" aria-hidden="true"></span>
+            <span>LOCAL CORE ONLINE</span>
+            <span class="slash">/</span>
+            <span>RGB INDEX</span>
+          </div>
+          <div class="build-tag">FW&nbsp;0.8.4</div>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <section class="stage" aria-labelledby="workbench-title">
+          <header class="stage-head">
+            <div class="stage-titles">
+              <span class="section-kicker">WORKBENCH / SPRITE_BAY_01</span>
+              <div class="stage-title-row">
+                <h1 id="workbench-title"><span id="sprite-name">DEMO_SPRITE.PXL</span><span class="type-caret" aria-hidden="true"></span></h1>
+                <span class="live-chip"><i aria-hidden="true"></i>LIVE BUFFER</span>
+              </div>
+            </div>
+            <div class="history-controls" role="group" aria-label="历史记录">
+              <button class="icon-button" id="undo-button" type="button" title="撤销（Ctrl+Z）" aria-label="撤销" disabled>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M9 7 4 12l5 5M5 12h8a6 6 0 0 1 6 6" />
+                </svg>
+              </button>
+              <button class="icon-button" id="redo-button" type="button" title="重做（Ctrl+Shift+Z）" aria-label="重做" disabled>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m15 7 5 5-5 5M19 12h-8a6 6 0 0 0-6 6" />
+                </svg>
+              </button>
+            </div>
+          </header>
+
+          <div class="stage-body">
+            <div class="monitor" id="monitor">
+              <span class="screw screw-tl" aria-hidden="true"></span>
+              <span class="screw screw-tr" aria-hidden="true"></span>
+              <span class="screw screw-bl" aria-hidden="true"></span>
+              <span class="screw screw-br" aria-hidden="true"></span>
+
+              <div class="monitor-head">
+                <span class="monitor-id">CRT—84</span>
+                <span class="monitor-hz">SYNC · <b id="screen-resolution">16×16</b></span>
+                <span class="monitor-power" aria-hidden="true"><i></i>ON</span>
+              </div>
+
+              <div class="monitor-bezel">
+                <div
+                  class="canvas-screen"
+                  id="canvas-screen"
+                  tabindex="0"
+                  role="application"
+                  aria-label="16 乘 16 像素绘图画布。使用画笔拖动绘制，可用油漆桶填充，吸管取色。"
+                >
+                  <canvas id="pixel-canvas" aria-hidden="true"></canvas>
+                  <canvas id="overlay-canvas" aria-hidden="true"></canvas>
+                  <span class="scanlines" aria-hidden="true"></span>
+                  <span class="screen-glare" aria-hidden="true"></span>
+                  <span class="screen-tag" aria-hidden="true">PIXEL / INDEX / 16</span>
+                  <span class="screen-corner screen-corner-tl" aria-hidden="true"></span>
+                  <span class="screen-corner screen-corner-br" aria-hidden="true"></span>
+                </div>
+              </div>
+
+              <div class="monitor-foot">
+                <span>HARD PIXELS ONLY</span>
+                <span class="monitor-vent" aria-hidden="true"></span>
+                <span>RGB / 60HZ</span>
+              </div>
+            </div>
+          </div>
+
+          <footer class="stage-footer">
+            <div class="telemetry" aria-label="画布信息">
+              <div class="telemetry-item">
+                <span class="telemetry-label">POS</span>
+                <code id="coord-readout">--,--</code>
+              </div>
+              <div class="telemetry-item">
+                <span class="telemetry-label">INK</span>
+                <span class="mini-swatch" id="current-color-swatch" aria-hidden="true"></span>
+                <code id="hex-readout">#FFF1E8</code>
+              </div>
+              <div class="telemetry-item">
+                <span class="telemetry-label">TOOL</span>
+                <code id="tool-readout">PAINT</code>
+              </div>
+              <div class="telemetry-item">
+                <span class="telemetry-label">PIX</span>
+                <code id="pixel-count">--</code>
+              </div>
+            </div>
+            <span class="stage-tip">拖拽绘制 <span class="dot">·</span> <kbd>CTRL</kbd><kbd>Z</kbd> 撤销</span>
+          </footer>
+        </section>
+
+        <aside class="sidebar" aria-label="控制面板">
+          <section class="panel" aria-labelledby="tools-heading">
+            <header class="panel-head">
+              <div>
+                <span class="panel-kicker">01 / TOOLKIT</span>
+                <h2 id="tools-heading">笔触模块</h2>
+              </div>
+              <span class="panel-note">4 MODES</span>
+            </header>
+
+            <div class="tool-grid" id="tool-grid" role="toolbar" aria-label="绘图工具">
+              <button class="tool-button is-active" type="button" data-tool="paint" aria-pressed="true" title="画笔（B）">
+                <span class="tool-key" aria-hidden="true">B</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m14.5 4.5 5 5L9 20H4v-5L14.5 4.5Z" />
+                  <path d="m12.5 6.5 5 5M4 20h6" />
+                </svg>
+                <span>画笔</span>
+              </button>
+              <button class="tool-button" type="button" data-tool="eraser" aria-pressed="false" title="橡皮擦（E）">
+                <span class="tool-key" aria-hidden="true">E</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m4 15 8-8 6 6-6 6H7l-3-4Z" />
+                  <path d="m12 7 6 6M10 21h10" />
+                </svg>
+                <span>橡皮擦</span>
+              </button>
+              <button class="tool-button" type="button" data-tool="fill" aria-pressed="false" title="油漆桶（F）">
+                <span class="tool-key" aria-hidden="true">F</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m5 11 7-7 6 6-7 7-6-6Z" />
+                  <path d="M8 4 5 7M18 15s2 2.2 2 3.5A2 2 0 0 1 16 19c0-1.3 2-4 2-4Z" />
+                </svg>
+                <span>油漆桶</span>
+              </button>
+              <button class="tool-button" type="button" data-tool="eyedropper" aria-pressed="false" title="吸管（I）">
+                <span class="tool-key" aria-hidden="true">I</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m14 5 5 5M15.5 3.5l5 5-2 2-5-5 2-2Z" />
+                  <path d="m13 7 4 4-8 8H5v-4l8-8Z" />
+                </svg>
+                <span>吸管</span>
+              </button>
+            </div>
+
+            <div class="toggle-row">
+              <button class="toggle-button is-on" id="grid-toggle" type="button" aria-pressed="true" title="显示/隐藏网格（G）">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M4 4h16v16H4zM4 9.3h16M4 14.7h16M9.3 4v16M14.7 4v16" />
+                </svg>
+                <span>网格线</span>
+                <span class="toggle-light" aria-hidden="true"></span>
+              </button>
+              <button class="toggle-button" id="mirror-toggle" type="button" aria-pressed="false" title="左右镜像绘制（M）">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 3v18M8 7 4 12l4 5M16 7l4 5-4 5" stroke-dasharray="2 3" />
+                </svg>
+                <span>镜像绘制</span>
+                <span class="toggle-light" aria-hidden="true"></span>
+              </button>
+            </div>
+          </section>
+
+          <section class="panel" aria-labelledby="palette-heading">
+            <header class="panel-head">
+              <div>
+                <span class="panel-kicker">02 / CHROMA</span>
+                <h2 id="palette-heading">颜色芯片</h2>
+              </div>
+              <span class="panel-note">PICO—8</span>
+            </header>
+
+            <div class="palette-grid" id="palette-grid" role="group" aria-label="PICO-8 预设调色板"></div>
+
+            <label class="custom-color" id="custom-color-row" for="custom-color-input">
+              <span class="custom-chip" id="custom-color-preview" aria-hidden="true">
+                <input type="color" id="custom-color-input" value="#ff9de2" aria-label="选择自定义颜色" />
+              </span>
+              <span class="custom-copy">
+                <strong>自定义颜色</strong>
+                <small>HUE PICKER / HEX</small>
+              </span>
+              <code id="custom-hex">#FF9DE2</code>
+            </label>
+          </section>
+
+          <section class="panel" aria-labelledby="output-heading">
+            <header class="panel-head">
+              <div>
+                <span class="panel-kicker">03 / OUTPUT</span>
+                <h2 id="output-heading">画布输出</h2>
+              </div>
+              <span class="panel-note">PNG / ALPHA</span>
+            </header>
+
+            <div class="field-row">
+              <span class="field-label">画布尺寸</span>
+              <div class="segmented" id="size-switch" role="group" aria-label="画布尺寸">
+                <button class="size-button is-active" type="button" data-size="16" aria-pressed="true">16×16</button>
+                <button class="size-button" type="button" data-size="32" aria-pressed="false">32×32</button>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <label class="field-label" for="export-scale">导出倍率</label>
+              <select class="select-control" id="export-scale" aria-label="导出倍率">
+                <option value="1">1× 原始</option>
+                <option value="8">8× 像素</option>
+                <option value="16" selected>16× 高清</option>
+                <option value="32">32× 海报</option>
+              </select>
+            </div>
+
+            <div class="action-row">
+              <button class="btn btn-quiet" id="clear-button" type="button" title="清空画布（可撤销）">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M4 7h16M9 7V4h6v3M7 7l1 13h8l1-13M10 11v5M14 11v5" />
+                </svg>
+                清空
+              </button>
+              <button class="btn btn-primary" id="export-button" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 3v12M7 10l5 5 5-5M4 18v2h16v-2" />
+                </svg>
+                导出 PNG
+              </button>
+            </div>
+            <p class="field-note" id="export-note">透明背景 · 256 × 256 px</p>
+          </section>
+
+          <section class="panel generator-panel" aria-labelledby="generator-heading">
+            <header class="panel-head generator-head">
+              <div>
+                <span class="panel-kicker">04 / AI LAB</span>
+                <h2 id="generator-heading">生物锻造炉</h2>
+              </div>
+              <span class="generator-badge"><i aria-hidden="true"></i>SYMMETRY CORE</span>
+            </header>
+
+            <div class="mode-switch" role="group" aria-label="生成模式">
+              <button class="mode-button is-active" id="mode-local" type="button" data-mode="local" aria-pressed="true">
+                <span>LOCAL ALGO</span>
+                <small>离线</small>
+              </button>
+              <button class="mode-button" id="mode-ai" type="button" data-mode="ai" aria-pressed="false">
+                <span>LLM API</span>
+                <small>在线</small>
+              </button>
+            </div>
+
+            <div class="prompt-box">
+              <span class="prompt-prefix" aria-hidden="true">&gt;</span>
+              <input
+                id="prompt-input"
+                type="text"
+                maxlength="80"
+                autocomplete="off"
+                spellcheck="false"
+                placeholder="输入生物代号，如：赛博朋克猫"
+                aria-label="生成提示词"
+              />
+              <span class="prompt-enter" aria-hidden="true">↵</span>
+            </div>
+
+            <div class="suggestion-row" id="suggestion-row" aria-label="提示词灵感">
+              <span class="suggestion-label">TRY:</span>
+              <button class="suggestion" type="button" data-prompt="赛博朋克猫">赛博猫</button>
+              <button class="suggestion" type="button" data-prompt="外星人">外星人</button>
+              <button class="suggestion" type="button" data-prompt="荧光史莱姆">史莱姆</button>
+              <button class="suggestion" type="button" data-prompt="幽灵龙">幽灵龙</button>
+            </div>
+
+            <button class="generate-button" id="generate-button" type="button">
+              <span class="generate-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M19 5l-3 3M8 16l-3 3" />
+                  <rect x="9" y="9" width="6" height="6" />
+                </svg>
+              </span>
+              <span class="generate-spinner" aria-hidden="true"></span>
+              <span id="generate-label">锻造像素生物</span>
+              <span class="generate-shortcut" aria-hidden="true">ENTER</span>
+            </button>
+
+            <div class="generator-status">
+              <div class="engine-state">
+                <span class="pixel-led" id="engine-dot" aria-hidden="true"></span>
+                <span id="gen-status" role="status" aria-live="polite">LOCAL ENGINE · READY</span>
+              </div>
+              <code id="gen-meta">SEED ----</code>
+            </div>
+            <p class="generator-hint" id="generator-hint">
+              哈希驱动的对称生物算法 · 无需联网 · 输入不同词语会得到不同物种
+            </p>
+          </section>
+        </aside>
+      </main>
+
+      <footer class="app-footer">
+        <span>PIXELFORGE © 2026 · BUILT WITH CANVAS &amp; CAFFEINE</span>
+        <span class="footer-keys"><kbd>B</kbd> 画笔 <kbd>E</kbd> 擦除 <kbd>F</kbd> 填充 <kbd>I</kbd> 吸管 <kbd>G</kbd> 网格 <kbd>M</kbd> 镜像</span>
+      </footer>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="sr-only" id="live-region" aria-live="polite"></div>
+
+    <noscript>
+      <p class="noscript">PIXELFORGE 需要启用 JavaScript 才能运行。</p>
+    </noscript>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

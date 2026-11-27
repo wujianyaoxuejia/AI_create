@@ -1,0 +1,11 @@
+{
+  "name": "pixelforge-8bit",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A CRT-inspired 8-bit pixel editor and procedural creature forge.",
+  "scripts": {
+    "dev": "node serve.mjs",
+    "start": "node serve.mjs"
+  }
+}

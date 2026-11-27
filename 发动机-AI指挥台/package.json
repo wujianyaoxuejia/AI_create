@@ -1,0 +1,13 @@
+{
+  "name": "se-01-command-deck",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "dev": "node server/index.mjs",
+    "start": "node server/index.mjs",
+    "test": "node --test",
+    "eval": "node eval/run.mjs"
+  },
+  "dependencies": {}
+}

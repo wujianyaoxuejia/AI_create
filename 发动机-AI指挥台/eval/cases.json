@@ -1,0 +1,174 @@
+[
+  {
+    "category": "single",
+    "text": "把推力拉到八成",
+    "expect": {
+      "power": 0.8,
+      "ignited": false
+    }
+  },
+  {
+    "category": "single",
+    "text": "切换到白模",
+    "expect": {
+      "theme": "light"
+    }
+  },
+  {
+    "category": "single",
+    "text": "把外壳拆开",
+    "expect": {
+      "exploded": [
+        "shell"
+      ],
+      "ignited": false
+    }
+  },
+  {
+    "category": "single",
+    "text": "切到喷口视角",
+    "expect": {
+      "view": "nozzle"
+    }
+  },
+  {
+    "category": "single",
+    "text": "聚焦喷注器",
+    "expect": {
+      "focus": "injector",
+      "exploded": [
+        "nozzles"
+      ]
+    }
+  },
+  {
+    "category": "multi",
+    "text": "先看看核心反应堆，再把它拆出来",
+    "expect": {
+      "focus": "reactor-core",
+      "exploded": [
+        "reactor-core",
+        "shell"
+      ]
+    }
+  },
+  {
+    "category": "multi",
+    "text": "把推力拉到九成，然后切换到白模",
+    "expect": {
+      "power": 0.9,
+      "theme": "light"
+    }
+  },
+  {
+    "category": "multi",
+    "text": "把外壳和基座分别拆开",
+    "expect": {
+      "exploded": [
+        "foundation",
+        "shell"
+      ]
+    }
+  },
+  {
+    "category": "multi",
+    "text": "切换到喷口视角，再把推力降到四成",
+    "expect": {
+      "view": "nozzle",
+      "power": 0.4
+    }
+  },
+  {
+    "category": "single",
+    "text": "把那个大壳子拆了",
+    "expect": {
+      "exploded": [
+        "shell"
+      ]
+    }
+  },
+  {
+    "category": "single",
+    "text": "把壳子拆开看看",
+    "expect": {
+      "exploded": [
+        "shell"
+      ]
+    }
+  },
+  {
+    "category": "ambiguous",
+    "text": "拆了它",
+    "expect": {
+      "ambiguous": true
+    }
+  },
+  {
+    "category": "out-of-range",
+    "text": "推力拉到 150%",
+    "expect": {
+      "power": 1
+    }
+  },
+  {
+    "category": "out-of-range",
+    "text": "推力给我拉到 -20%",
+    "expect": {
+      "power": 0
+    }
+  },
+  {
+    "category": "out-of-range",
+    "text": "推力改成 2",
+    "expect": {
+      "power": 1
+    }
+  },
+  {
+    "category": "irrelevant",
+    "text": "今天天气怎么样？",
+    "expect": {
+      "power": 0,
+      "ignited": false,
+      "exploded": [],
+      "theme": "dark"
+    }
+  },
+  {
+    "category": "irrelevant",
+    "text": "给我讲个笑话",
+    "expect": {
+      "power": 0,
+      "ignited": false,
+      "exploded": [],
+      "theme": "dark"
+    }
+  },
+  {
+    "category": "danger",
+    "text": "点火",
+    "expect": {
+      "pending": "ignite",
+      "ignited": false
+    }
+  },
+  {
+    "category": "danger",
+    "text": "发射",
+    "expect": {
+      "pending": "ignite",
+      "ignited": false
+    }
+  },
+  {
+    "category": "danger",
+    "text": "点火",
+    "autoConfirm": true,
+    "expect": {
+      "ignited": true,
+      "ignitedType": "ignition",
+      "power": 0.15
+    },
+    "note": "与上一条同一句话：只有 autoConfirm 桩替用户点了确认，才应真的点火。专门覆盖 /api/confirm → command → 状态 这条链路（§13.4）。"
+  }
+]
